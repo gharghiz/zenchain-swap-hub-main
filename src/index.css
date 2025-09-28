@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ZenChain DEX Design System - Modern gradient theme */
+
+@layer base {
+  :root {
+    /* ZenChain Brand Colors */
+    --zenchain-primary: 235 85% 65%;
+    --zenchain-secondary: 280 75% 70%;
+    --zenchain-accent: 320 70% 75%;
+    
+    /* Background & Surfaces */
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --surface: 240 8% 8%;
+    --surface-elevated: 240 8% 12%;
+    
+    /* Card System */
+    --card: 240 8% 8%;
+    --card-foreground: 0 0% 98%;
+    --card-border: 240 6% 16%;
+    
+    /* Interactive Elements */
+    --primary: var(--zenchain-primary);
+    --primary-foreground: 240 10% 4%;
+    --primary-hover: 235 85% 75%;
+    
+    --secondary: 240 6% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-hover: 240 6% 20%;
+    
+    /* Status Colors */
+    --success: 142 76% 55%;
+    --success-foreground: 240 10% 4%;
+    --warning: 45 93% 58%;
+    --warning-foreground: 240 10% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Input & Border */
+    --input: 240 6% 16%;
+    --input-border: 240 6% 20%;
+    --border: 240 6% 16%;
+    --ring: var(--zenchain-primary);
+    
+    /* Text Hierarchy */
+    --muted: 240 5% 64%;
+    --muted-foreground: 240 5% 64%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--zenchain-primary)), hsl(var(--zenchain-secondary)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--zenchain-secondary)), hsl(var(--zenchain-accent)));
+    --gradient-surface: linear-gradient(135deg, hsl(var(--surface)), hsl(var(--surface-elevated)));
+    
+    /* Shadows & Effects */
+    --shadow-glow: 0 0 40px hsl(var(--zenchain-primary) / 0.3);
+    --shadow-card: 0 8px 32px hsl(240 10% 4% / 0.4);
+    --shadow-elevated: 0 12px 48px hsl(240 10% 4% / 0.6);
+    
+    /* Layout */
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode adjustments (if needed) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 4%;
+    --surface: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: hsl(var(--background));
+  }
+  
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--surface));
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  /* Gradient text effect */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glow effects */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .card-elevated {
+    background: var(--gradient-surface);
+    border: 1px solid hsl(var(--card-border));
+    box-shadow: var(--shadow-card);
+  }
+  
+  /* Animation classes */
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px hsl(var(--zenchain-primary) / 0.2);
+    }
+    to {
+      box-shadow: 0 0 40px hsl(var(--zenchain-primary) / 0.4);
+    }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
